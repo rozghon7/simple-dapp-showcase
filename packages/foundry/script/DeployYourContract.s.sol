@@ -2,10 +2,10 @@
 pragma solidity ^0.8.19;
 
 import "./DeployHelpers.s.sol";
-import "../contracts/YourContract.sol";
+import "../contracts/GreeterWithBounty.sol";
 
 /**
- * @notice Deploy script for YourContract contract
+ * @notice Deploy script for GreeterWithBounty contract
  * @dev Inherits ScaffoldETHDeploy which:
  *      - Includes forge-std/Script.sol for deployment
  *      - Includes ScaffoldEthDeployerRunner modifier
@@ -25,6 +25,6 @@ contract DeployYourContract is ScaffoldETHDeploy {
      *      - Export contract addresses & ABIs to `nextjs` packages
      */
     function run() external ScaffoldEthDeployerRunner {
-        new YourContract(deployer);
+        new GreeterWithBounty{value: 0.001 ether}("Hello from Rozghon");
     }
 }
